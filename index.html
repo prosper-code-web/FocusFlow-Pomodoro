@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1e2140"><title>FocusFlow — Pomodoro Timer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+<header class="header"><div class="brand"><span class="brand-icon">◷</span> focusflow</div></header>
+<main>
+<nav class="mode-switch" aria-label="Timer mode">
+<button class="mode active" data-mode="focus">Pomodoro</button><button class="mode" data-mode="short">Short Break</button><button class="mode" data-mode="long">Long Break</button>
+</nav>
+<section class="timer-shell" aria-label="Timer">
+<div class="ring-shadow"></div>
+<svg class="progress-ring" viewBox="0 0 300 300" role="img" aria-label="Timer progress">
+<circle class="ring-track" cx="150" cy="150" r="132"></circle><circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="132"></circle>
+</svg>
+<div class="timer-content"><div id="time" class="time">25:00</div><button id="startPause" class="start-button">START</button><div class="session-label" id="sessionLabel">TIME TO FOCUS</div></div>
+</section>
+<div class="session-progress" id="sessionProgress">SESSION 1 OF 4</div>
+<button class="settings-button" id="openSettings"><span>⚙</span> Settings</button>
+</main>
+</div>
+<div class="backdrop hidden" id="settingsBackdrop">
+<section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+<header class="settings-header"><h2 id="settingsTitle">Settings</h2><button id="closeSettings" aria-label="Close settings">×</button></header>
+<div class="settings-section"><h3>TIME (MINUTES)</h3><div class="duration-grid">
+<label>Pomodoro <input id="focusDuration" type="number" min="1" max="180" value="25"></label>
+<label>Short Break <input id="shortDuration" type="number" min="1" max="60" value="5"></label>
+<label>Long Break <input id="longDuration" type="number" min="1" max="90" value="15"></label>
+</div></div>
+<div class="settings-section"><div class="setting-row"><h3>FONT</h3><div class="font-options"><button data-font="sans" class="selected">Aa</button><button data-font="serif">Aa</button><button data-font="mono">Aa</button></div></div></div>
+<div class="settings-section"><div class="setting-row"><h3>COLOR</h3><div class="color-options"><button data-color="coral" class="selected" aria-label="Coral"></button><button data-color="teal" aria-label="Teal"></button><button data-color="violet" aria-label="Violet"></button></div></div></div>
+<div class="settings-section"><div class="setting-row"><h3>AUTO-START BREAKS</h3><label class="toggle"><input id="autoBreaks" type="checkbox"><span></span></label></div><div class="setting-row"><h3>AUTO-START POMODOROS</h3><label class="toggle"><input id="autoFocus" type="checkbox"><span></span></label></div></div>
+<button id="applySettings" class="apply-button">Apply</button>
+</section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body></html>
